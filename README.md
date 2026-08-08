@@ -1,2 +1,0 @@
-# cv
-curriculo de profesor
