@@ -1,1 +1,91 @@
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #f3efe6;
+  --color-cream: #eae4d3;
+  --color-ink: #171310;
+  --color-smoke: #6f675c;
+  --color-rojo: #c23327;
+  --color-azul: #2b4aa0;
+  --color-ambar: #dd9a33;
+  --color-verde: #009b3a;
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin-slow 16s linear infinite;
+  --animate-pulse-dot: pulse-dot 1.9s ease-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 9px rgba(34, 197, 94, 0);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background-color: var(--color-rojo);
+  color: var(--color-paper);
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+  border: 3px solid var(--color-paper);
+  border-radius: 99px;
+}
+
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+img {
+  user-select: none;
+}
+
+/* ——————— Print / PDF (versión documental del CV) ——————— */
+@page {
+  size: A4;
+  margin: 11mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

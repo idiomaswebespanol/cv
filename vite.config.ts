@@ -9,7 +9,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
+// base: "./" hace que todos los assets sean relativos, perfecto para GitHub Pages
+// tanto en https://usuario.github.io/ como en https://usuario.github.io/cv/
 export default defineConfig({
+  base: "./",
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {
